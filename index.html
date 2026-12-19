@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thiệp Cưới — Anh Dũng &amp; Phương Thảo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- THANH CÔNG CỤ XEM THỬ TRÊN MÁY TÍNH -->
+  <div class="preview-toolbar" id="previewToolbar">
+    <button type="button" id="toggleMobileView">📱 Chế độ Điện thoại</button>
+    <button type="button" id="replayIntroBtn">🔄 Xem lại mở thiệp 3D</button>
+  </div>
+
+  <!-- NHẠC NỀN -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="Beautiful In White.mp3" type="audio/mpeg" />
+  </audio>
+  <button class="music-btn" id="musicToggle" aria-label="Bật tắt nhạc nền" title="Bật/Tắt nhạc">♫</button>
+
+  <!-- KHUNG THIỆP DỌC CHUẨN MÀN HÌNH ĐIỆN THOẠI -->
+  <div class="phone-viewport is-locked" id="phoneViewport">
+
+    <!-- ================= CẢNH 1: BÌA PHONG BÌ MỞ 4 CÁNH 3D ================= -->
+    <section class="envelope-overlay" id="envelopeOverlay">
+      <div class="envelope-stage" id="envelopeStage">
+        <div class="envelope-wrapper" id="envelopeWrapper">
+
+          <!-- Nền giấy bên trong phong bì (6.png) + Hình cưới lộ ra sau khi mở -->
+          <div class="env-inside">
+            <img src="do-hoa/6.png" alt="" class="layer-full" />
+            <div class="env-inside-photo">
+              <img src="anh-cuoi-1.JPG" alt="Anh Dũng &amp; Phương Thảo" />
+            </div>
+          </div>
+
+          <!-- Cánh 3 & 4: Hai cánh bên trái/phải (3.png & 4.png) -->
+          <div class="env-flap env-flap-left" id="flapLeft">
+            <img src="do-hoa/3.png" alt="" class="layer-full" />
+          </div>
+          <div class="env-flap env-flap-right" id="flapRight">
+            <img src="do-hoa/4.png" alt="" class="layer-full" />
+          </div>
+
+          <!-- Cánh 2: Nắp dưới (2.png) -->
+          <div class="env-flap env-flap-bottom" id="flapBottom">
+            <img src="do-hoa/2.png" alt="" class="layer-full" />
+          </div>
+
+          <!-- Cánh 1: Nắp trên liền con dấu sáp (1.png + 5.png) -->
+          <!-- Cánh 1: Nắp trên liền con dấu sáp (1.png + 5.png) -->
+          <div class="env-flap env-flap-top" id="flapTop">
+            <img src="do-hoa/1.png" alt="" class="layer-full flap-top-mobile" />
+            <img src="do-hoa/18.png" alt="" class="layer-full flap-top-desktop" />
+            <img src="do-hoa/5.png" alt="Con dấu sáp" class="layer-full wax-seal" />
+          </div>
+
+
+          <!-- Chữ CLICK TO OPEN thuần túy nằm dưới con dấu (không viền) -->
+          <div class="env-cta" id="envCta">
+            <button type="button" class="open-trigger" id="openTrigger">CLICK TO OPEN</button>
+          </div>
+
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= NỘI DUNG CHÍNH SAU KHI MỞ THIỆP ================= -->
+    <main class="invitation-main" id="invitationMain">
+
+      <!-- HERO SAVE THE DATE (NỐI TIẾP NGAY SAU KHI MỞ 4 CÁNH) -->
+      <section class="scene scene-hero" id="sceneHero">
+        <img src="anh-cuoi-1.JPG" alt="Anh Dũng &amp; Phương Thảo" class="hero-bg" />
+        <div class="hero-vignette"></div>
+
+        <div class="hero-lace-wrap hero-step-1">
+          <img src="do-hoa/7.png" alt="" class="hero-lace-img" />
+
+          <div class="hero-content">
+            <p class="hero-sub hero-step-2">We're getting meried</p>
+
+            <h1 class="hero-names hero-step-3">
+              <span>Anh Dũng</span>
+              <small>and</small>
+              <span>Phương Thảo</span>
+            </h1>
+
+            <div class="hero-date hero-step-4">
+              <div class="hero-ornament">┈┈┈ ♡ ┈┈┈</div>
+              <p>26 - 27<br />December, 2026</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <!-- ================= CẢNH 2: LỜI MỜI & PHONG BÌ LỤA TRỒI ẢNH ================= -->
+      <section class="scene scene-pocket" id="scenePocket">
+        <div class="invite-header pocket-text-anim">
+          <p class="script-body">
+            Hành trình yêu thương của chúng mình sắp bước sang<br class="br-mb" /> một chương mới<br class="br-pc" />
+            và sự hiện diện của <span id="bodyGuestName">bạn</span> là món quà<br class="br-mb" /> ý nghĩa nhất<br class="br-pc" />
+            trong ngày hạnh phúc của chúng mình ♥
+          </p>
+        </div>
+
+
+        <!-- Bố cục 5 giai đoạn phong bì lụa: 8.png (sau) -> [anh-cuoi-2 + 9.png] (giữa) -> 17.png (trước) -> 10.png (hoa phải) -->
+        <div class="silk-envelope-stage" id="silkStage">
+          <!-- Giai đoạn 1: Nền sau phong bì (8.png) -->
+          <img src="do-hoa/8.png" alt="" class="silk-back" />
+
+          <!-- Giai đoạn 3: Khối ảnh cưới lồng khít bên trong viền ren 9.png trồi từ dưới lên -->
+          <div class="silk-photo-unit">
+            <img src="anh-cuoi-2.jpg" alt="Ảnh cưới kỷ niệm" class="silk-photo-img" />
+            <img src="do-hoa/9.png" alt="" class="silk-photo-lace" />
+          </div>
+
+          <!-- Giai đoạn 2: Mặt trước phong bì (17.png) luôn nằm trước để che phần chân ảnh -->
+          <img src="do-hoa/17.png" alt="" class="silk-front" />
+
+          <!-- Giai đoạn 4 & 5: Cụm hoa hồng ruy băng (10.png) trượt nhẹ từ phải và đung đưa -->
+          <img src="do-hoa/10.png" alt="" class="silk-bouquet" />
+        </div>
+      </section>
+
+      <!-- ================= CẢNH 3: GIA ĐÌNH & CÔ DÂU CHÚ RỂ ================= -->
+      <section class="scene scene-couple" id="sceneCouple">
+        <div class="family-grid">
+          <div class="family-col">
+            <h3 class="fam-title">Nhà trai</h3>
+            <p class="fam-parent">Bà Hoàng Thị Sáu</p>
+          </div>
+          <div class="family-col">
+            <h3 class="fam-title">Nhà gái</h3>
+            <p class="fam-parent">Ông Nguyễn Đình Hiển</p>
+            <p class="fam-parent">Bà Phạm Thị Duyên</p>
+          </div>
+        </div>
+
+        <div class="couple-cards">
+          <article class="person-card">
+            <img src="anh-cuoi-3.jpg" alt="Chú rể Anh Dũng" />
+            <div class="person-caption">
+              <h4 class="script-name">Anh Dũng</h4>
+              <span class="role-label">Chú rể</span>
+            </div>
+          </article>
+
+          <article class="person-card">
+            <img src="anh-cuoi-4.jpg" alt="Cô dâu Phương Thảo" />
+            <div class="person-caption light-text">
+              <h4 class="script-name">Phương Thảo</h4>
+              <span class="role-label">Cô dâu</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= CẢNH 4: THIỆP BÁO HỶ (5 LAYER XẾP TẦNG) ================= -->
+      <section class="scene scene-ceremony" id="sceneCeremony">
+        <!-- Layer 1: Nền giấy be (11.png) -->
+        <img src="do-hoa/11.png" alt="" class="cer-layer-bg" />
+
+        <div class="ceremony-wrapper">
+          <!-- Layer 3a: Cành xanh hoa loa kèn luồn DƯỚI tấm thiệp 12.png -->
+          <img src="do-hoa/13.png" alt="" class="cer-layer-flower flower-stem-under" />
+
+          <!-- Layer 2: Tấm thiệp trắng ngà chính giữa (12.png) -->
+          <img src="do-hoa/12.png" alt="" class="cer-layer-paper" />
+
+          <!-- Layer 3b: Đầu bông hoa loa kèn đè TRÊN tấm thiệp 12.png -->
+          <img src="do-hoa/13.png" alt="" class="cer-layer-flower flower-head-over" />
+
+          <!-- Layer 4: Trang trí bổ sung dưới chân (15.png) -->
+          <img src="do-hoa/15.png" alt="" class="cer-layer-deco" />
+
+          <!-- Layer 5: Lớp ren trắng bao quanh luôn nằm trên cùng (14.png) -->
+          <img src="do-hoa/14.png" alt="" class="cer-layer-lace" />
+
+          <!-- Layer 6: Nội dung chữ căn giữa trên thiệp -->
+          <div class="ceremony-typography">
+            <p class="cer-heading">LỄ CƯỚI ĐƯỢC TIẾN HÀNH</p>
+
+            <h2 class="ceremony-names">
+              <span class="name-groom">Anh Dũng</span>
+              <small class="name-and">and</small>
+              <span class="name-bride">Phương Thảo</span>
+            </h2>
+
+            <div class="event-block cer-group-1">
+              <p class="event-title">LỄ ĂN HỎI CỦA CHÚNG MÌNH ĐƯỢC CỬ HÀNH TẠI<br />TƯ GIA NHÀ GÁI</p>
+            </div>
+
+            <div class="event-block cer-group-2">
+            <div class="event-block cer-group-2">
+              <div class="date-grid">
+                <span class="dg-top-left">VÀO LÚC 8H00</span>
+                <span class="dg-top-right">THỨ BẢY</span>
+                <strong class="dg-day">26</strong>
+                <span class="dg-month">THÁNG 12<br />2026</span>
+              </div>
+              <p class="lunar-date">(TỨC 18 THÁNG 11 NĂM BÍNH NGỌ)</p>
+            </div>
+
+            <div class="event-block cer-group-3">
+              <p class="event-title">LỄ THÀNH HÔN CỦA CHÚNG MÌNH ĐƯỢC CỬ HÀNH<br />TẠI TƯ GIA NHÀ TRAI</p>
+            </div>
+
+            <div class="event-block cer-group-4">
+              <div class="date-grid">
+                <span class="dg-top-left">VÀO LÚC 10H30</span>
+                <span class="dg-top-right">THỨ BẢY</span>
+                <strong class="dg-day">27</strong>
+                <span class="dg-month">THÁNG 12<br />2026</span>
+              </div>
+              <p class="lunar-date">(TỨC 19 THÁNG 11 NĂM BÍNH NGỌ)</p>
+            </div>
+
+
+            <p class="ceremony-footer cer-group-5">HÃY ĐẾN CHUNG VUI CÙNG CHÚNG MÌNH NHÉ ♥</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= CẢNH 5: TIMELINE HÀNH TRÌNH TÌNH YÊU (16.png) ================= -->
+      <section class="scene scene-timeline" id="timelineSection">
+        <div class="timeline-head">
+          <span class="caps-label">Wedding timeline</span>
+        </div>
+
+        <div class="timeline-stage">
+          <!-- Đường cong trắng ngà + 4 biểu tượng vẽ dần từ trên xuống theo nhịp cuộn -->
+          <div class="timeline-curve-mask" id="timelineCurveMask">
+            <img src="do-hoa/16.png" alt="Lịch trình hôn lễ" class="timeline-graphic" />
+          </div>
+
+          <!-- 4 cụm chữ mốc sự kiện hiện tuần tự bên cạnh từng biểu tượng -->
+          <div class="milestone m-1" data-step="0.14">
+            <strong>8h00, 26/12</strong>
+            <span>Lễ Ăn hỏi</span>
+          </div>
+          <div class="milestone m-2" data-step="0.38">
+            <strong>17h00, 26/12</strong>
+            <span>Bữa cơm thân mật</span>
+          </div>          <div class="milestone m-3" data-step="0.62">
+            <strong>8h00, 27/12</strong>
+            <span>Lễ Vu Quy</span>
+          </div>
+          <div class="milestone m-4" data-step="0.85">
+            <strong>11h30, 27/12</strong>
+            <span>Lễ Thành Hôn</span>
+          </div>
+        </div>
+      </section>
+      <!-- DRESS CODE -->
+      <section class="scene scene-dresscode" id="sceneDresscode">
+        <div class="glass-panel">
+          <h2 class="dc-title">Dress code</h2>
+          <div class="dc-list">
+            <span class="dc-dot" title="Trắng" style="background: #ffffff; border: 1.5px solid #e2d5d8;"></span>
+            <span class="dc-dot" title="Be" style="background: #e8dcc8;"></span>
+            <span class="dc-dot" title="Hồng" style="background: #e6b8c2;"></span>
+            <span class="dc-dot" title="Đen" style="background: #23201e;"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ĐẾM NGƯỢC -->
+      <div class="scene scene-countdown" id="sceneCountdown">
+        <div class="glass-panel">
+          <span class="caps-label">COUNTDOWN TO FOREVER</span>
+          <h2 class="script-title">Đếm Ngược Ngày Hạnh Phúc</h2>
+          <div class="countdown-grid">
+            <div class="cd-box"><span id="cdDays">00</span><small>Ngày</small></div>
+            <div class="cd-box"><span id="cdHours">00</span><small>Giờ</small></div>
+            <div class="cd-box"><span id="cdMinutes">00</span><small>Phút</small></div>
+            <div class="cd-box"><span id="cdSeconds">00</span><small>Giây</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALBUM ẢNH LƯỚT NGANG -->
+      <div class="scene scene-album" id="sceneAlbum">
+        <div class="album-head">
+          <span class="caps-label">OUR MEMORIES</span>
+          <h2 class="script-title">Album Ảnh Cưới</h2>
+          <p>Lướt sang ngang hoặc chạm vào ảnh để xem toàn màn hình</p>
+        </div>
+        <div class="album-carousel-wrap">
+          <button type="button" class="album-arrow prev" id="albumPrevBtn" aria-label="Ảnh trước">‹</button>
+          <div class="album-track" id="albumTrack"></div>
+          <button type="button" class="album-arrow next" id="albumNextBtn" aria-label="Ảnh sau">›</button>
+        </div>
+      </div>
+
+      <!-- ĐỊA ĐIỂM GOOGLE MAPS -->
+      <div class="scene scene-map" id="sceneMap">
+        <div class="glass-panel">
+          <span class="caps-label">LOCATION</span>
+          <h2 class="script-title">Địa Điểm Tổ Chức</h2>
+          <div class="location-cards">
+            <div class="loc-item">
+              <h3>Tư Gia Nhà Gái</h3>
+              <p>Lễ Vu Quy · 08:00 Chủ Nhật, 17/12/2026</p>
+              <p class="loc-addr">Thôn Đại Hợp, Xã Tân Kỳ, Tỉnh Hải Phòng</p>
+              <a href="https://maps.app.goo.gl/C2MHu6e1116Cvnrt7" target="_blank" rel="noopener noreferrer" class="map-link">📍 Xem chỉ đường Google Maps →</a>
+            </div>
+            <div class="loc-item">
+              <h3>Tư Gia Nhà Trai</h3>
+              <p>Lễ Thành Hôn · 11:00 Chủ Nhật, 27/12/2026</p>
+              <p class="loc-addr">Số 105 Thôn Me, Xã Gia Viễn, Tỉnh Ninh Bình</p>
+              <a href="https://maps.app.goo.gl/RewxB2xvtvqsnCC58" target="_blank" rel="noopener noreferrer" class="map-link">📍 Xem chỉ đường Google Maps →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- HỘP MỪNG CƯỚI -->
+      <div class="scene scene-gift" id="sceneGift">
+        <div class="glass-panel">
+          <h2 class="script-title">Hộp Mừng Cưới</h2>
+          <p class="gift-desc">Sự hiện diện của bạn là món quà quý giá nhất. Nếu muốn gửi quà mừng từ xa, bạn có thể quét mã bên dưới:</p>
+
+          <div class="qr-grid">
+            <!-- Mừng Cưới Chú Rể -->
+            <div class="qr-card">
+              <h3 class="qr-role">Mừng Cưới Chú Rể</h3>
+              <div class="qr-reveal-box" title="Nhấn để hiện mã QR">
+                <img src="do-hoa/ma-qr-cr.png" alt="QR Chú Rể - VietinBank" class="qr-image" />
+                <div class="qr-mask">
+                  <span class="qr-bow">🎀</span>
+                </div>
+              </div>
+              <p class="bank-name">Ngân hàng <strong>VietinBank</strong></p>
+              <p class="bank-acc">STK: <strong>10481006452</strong></p>
+              <button type="button" class="copy-acc-btn" data-acc="10481006452">Sao chép STK</button>
+            </div>
+
+            <!-- Mừng Cưới Cô Dâu -->
+            <div class="qr-card">
+              <h3 class="qr-role">Mừng Cưới Cô Dâu</h3>
+              <div class="qr-reveal-box" title="Nhấn để hiện mã QR">
+                <img src="do-hoa/ma-qr-cd.png" alt="QR Cô Dâu - VIB" class="qr-image" />
+                <div class="qr-mask">
+                  <span class="qr-bow">🎀</span>
+                </div>
+              </div>
+              <p class="bank-name">Ngân hàng <strong>VIB</strong></p>
+              <p class="bank-acc">STK: <strong>334576122</strong></p>
+              <button type="button" class="copy-acc-btn" data-acc="334576122">Sao chép STK</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORM XÁC NHẬN THAM DỰ RSVP -->
+      <div class="scene scene-rsvp" id="sceneRsvp">
+        <div class="glass-panel">
+          <h2 class="script-title">Xác Nhận Tham Dự</h2>
+          <p class="rsvp-desc">Vui lòng xác nhận sự hiện diện để gia đình chúng mình đón tiếp chu đáo nhất.</p>
+          <div id="rsvpMount"></div>
+
+          <!-- KHUNG HIỂN THỊ DUY NHẤT LỜI CHÚC CỦA KHÁCH MỜI -->
+          <div class="wish-wall" id="wishWall" style="display: none;">
+            <h3 class="wish-wall-title">Lời Chúc Yêu Thương</h3>
+            <div class="wish-list" id="wishList"></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- LIGHTBOX XEM ẢNH TOÀN MÀN HÌNH -->
+  <div class="lightbox" id="lightbox">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Đóng">×</button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Ảnh trước">‹</button>
+    <img id="lbImg" src="" alt="Ảnh cưới toàn màn hình" />
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Ảnh sau">›</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
